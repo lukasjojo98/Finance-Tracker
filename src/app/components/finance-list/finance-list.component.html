@@ -1,0 +1,9 @@
+<div>
+  <h3>Finanzposten der Liste {{ financeList.id }}</h3>
+  <ul>
+    <li *ngFor="let item of financeItems">
+      {{ item.date }} — {{ item.category }} — {{ item.amount }} € — {{ item.description }}
+    </li>
+  </ul>
+  <p *ngIf="financeItems.length === 0">Keine Einträge gefunden.</p>
+</div>

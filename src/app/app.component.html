@@ -1,0 +1,12 @@
+<div style="display: flex; flex-direction: column;">
+<app-navbar></app-navbar>
+<div class="container">
+    <div class="canvas-item"  #canvasItem>
+        <div class="resizer" (mousedown)="handleMouseDown()"></div>
+        <app-main-view></app-main-view>
+    </div>
+    <div class="menu-panel" #menuPanel>
+        <app-side-card></app-side-card>
+    </div>
+</div>
+</div>

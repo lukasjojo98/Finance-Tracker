@@ -1,0 +1,51 @@
+<div class="container">
+    <mat-tab-group>
+        <mat-tab label="Details zum Finanzeintrag">
+            <div class="details-item" style="padding-top: 20px;">
+                <form>
+                    <mat-form-field [floatLabel]="floatLabel()">
+                        <mat-label>Betrag (in Euro)</mat-label>
+                        <input matInput placeholder="Betrag (in Euro)" #amountInput/>
+                    </mat-form-field>
+                </form>
+            </div>
+            <div class="details-item">
+                <form>
+                <mat-form-field>
+                    <mat-label>Kategorie</mat-label>
+                    <mat-select #categorySelect>
+                    <mat-option value="income">Gehalt</mat-option>
+                    <mat-option value="output">Lebensmittel</mat-option>
+                    <mat-option value="leisure">Freizeit</mat-option>
+                    <mat-option value="rent">Miete</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                </form>
+            </div>
+            <div class="details-item">
+                <form>
+                <mat-form-field>
+                    <mat-label>Beschreibung</mat-label>
+                    <textarea matInput #descriptionInput></textarea>
+                    </mat-form-field>
+                </form>
+            </div>
+            <div class="details-item">
+                <form>
+                    <mat-form-field>
+                        <mat-label>Wähle ein Datum aus</mat-label>
+                        <input matInput [matDatepicker]="picker" #dateInput>
+                        <mat-hint>MM/DD/YYYY</mat-hint>
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                        </mat-form-field>
+                </form>
+            </div>
+            <div class="details-item" style="padding: 20px;">
+                <form>
+                    <button mat-raised-button color="primary" (click)="onAdd(amountInput.value, categorySelect.value, descriptionInput.value, dateInput.value)">Hinzufügen</button>
+                </form>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>
